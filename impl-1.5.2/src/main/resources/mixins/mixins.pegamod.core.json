@@ -1,0 +1,14 @@
+{
+  "package": "codes.blackjack.pegamod.mixin.core",
+  "refmap": "impl-1.5.2-refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "client": [
+    "MixinChestScreen",
+    "MixinGameRenderer",
+    "MixinInGameHud",
+    "MixinInventoryScreen",
+    "MixinMinecraft",
+    "MixinTitleScreen"
+  ]
+}

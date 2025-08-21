@@ -1,0 +1,49 @@
+
+plugins {
+    id 'java'
+    id "fabric-loom" version "1.11-SNAPSHOT"
+    id "com.gradleup.shadow" version "9.0.2"
+    // https://repo.legacyfabric.net/service/rest/repository/browse/legacyfabric/legacy-looming/legacy-looming.gradle.plugin/
+    // id "legacy-looming" version "1.6.3" // Must be the same version as fabric-loom
+}
+
+group = 'codes.blackjack'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "sponge"
+        url = "https://repo.spongepowered.org/repository/maven-public/"
+    }
+    maven {
+        name = "legacy-fabric"
+        url = "https://repo.legacyfabric.net/repository/legacyfabric/"
+    }
+    maven {
+        name = "Fabric"
+        url = "https://maven.fabricmc.net/"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.5.2"
+    mappings "net.legacyfabric:yarn:1.5.2+build.571:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.17.2"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    implementation project(':bridge')
+    implementation project(':pegamod')
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/pegamod.accesswidener")
+}
+
+tasks.shadowJar {
+    exclude 'mappings/*'
+    dependencies {
+        include project(':bridge')
+        include project(':pegamod')
+    }
+}

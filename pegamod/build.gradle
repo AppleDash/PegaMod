@@ -1,0 +1,16 @@
+plugins {
+    id 'java'
+}
+
+group = 'codes.blackjack'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "org.lwjgl.lwjgl:lwjgl:2.9.0"
+    implementation "org.lwjgl.lwjgl:lwjgl_util:2.9.0"
+    implementation project(':bridge')
+}
