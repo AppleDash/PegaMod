@@ -14,3 +14,8 @@ dependencies {
     implementation "org.lwjgl.lwjgl:lwjgl_util:2.9.0"
     implementation project(':bridge')
 }
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 8
+}

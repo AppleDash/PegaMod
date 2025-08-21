@@ -6,35 +6,69 @@ apply plugin: "com.gradleup.shadow"
 group = 'codes.blackjack'
 version = '1.0-SNAPSHOT'
 
-repositories {
-    maven {
-        name = "sponge"
-        url = "https://repo.spongepowered.org/repository/maven-public/"
-    }
+base {
+    archivesName = project.archives_base_name
 }
 
-project.loom {
+version = "${project.version}+mc${project.minecraft_version}"
+
+repositories {
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = false
+    }
     clientOnlyMinecraftJar()
 }
 
-project.ploceus {
+ploceus {
     clientOnlyMappings()
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:1.2.5"
-    mappings project.ploceus.featherMappings(feather_build)
-    // exceptions project.ploceus.raven(raven_build) // remove this line if not using exceptions patches
-    // signatures project.ploceus.sparrow(sparrow_build) // remove this line if not using generics patches
-    nests project.ploceus.nests(nests_build) // remove this line if not using inner class patches
+    mappings ploceus.featherMappings(feather_build)
+    nests ploceus.nests(nests_build)
 
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    project.ploceus.dependOsl(osl_version, environment)
-
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    ploceus.dependOsl(osl_version, environment)
 
     implementation project(':bridge')
     implementation project(':pegamod')
+}
+
+processResources {
+    inputs.property 'version', version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 8
+}
+
+java {
+    // Still required by IDEs such as Eclipse and Visual Studio Code
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+
+    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task if it is present.
+    // If you remove this line, sources will not be generated.
+    withSourcesJar()
+
+    // If this mod is going to be a library, then it should also generate Javadocs in order to aid with development.
+    // Uncomment this line to generate them.
+    // withJavadocJar()
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
 }
 
 tasks.shadowJar {

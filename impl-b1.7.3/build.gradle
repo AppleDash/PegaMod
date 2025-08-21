@@ -6,13 +6,20 @@ apply plugin: "com.gradleup.shadow"
 group = 'codes.blackjack.pegamod'
 version = '1.0-SNAPSHOT'
 
-project.loom {
+loom {
+    mixin {
+        useLegacyMixinAp = false
+    }
     clientOnlyMinecraftJar()
-    accessWidenerPath = file("src/main/resources/pegamod.accesswidener")
 }
 
-project.ploceus {
+ploceus {
     clientOnlyMappings()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 8
 }
 
 dependencies {
@@ -30,3 +37,10 @@ dependencies {
     implementation project(':pegamod')
 }
 
+tasks.shadowJar {
+    exclude 'mappings/*'
+    dependencies {
+        include project(':bridge')
+        include project(':pegamod')
+    }
+}

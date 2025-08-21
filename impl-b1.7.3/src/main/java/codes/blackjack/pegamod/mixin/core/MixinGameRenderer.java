@@ -24,7 +24,7 @@ public class MixinGameRenderer {
     )
     private void onRenderWorld(float tickDelta, long limitTime, CallbackInfo ci) {
         if (!this.minecraft.options.hudEnabled /* Actually HudDisabled */) {
-            PegaMod.handleRenderWorld((IMinecraft) Minecraft.INSTANCE, tickDelta);
+            PegaMod.handleRenderWorld((IMinecraft) this.minecraft, tickDelta);
         }
     }
 }

@@ -1,0 +1,29 @@
+{
+  "package": "codes.blackjack.pegamod.impl.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "client": [
+    "bridge.block.MixinBridgeBlock",
+    "bridge.entity.player.MixinBridgeInputPlayerEntity",
+    "bridge.entity.player.MixinBridgePlayerInventory",
+    "bridge.entity.MixinBridgeEntity",
+    "bridge.inventory.menu.MixinBridgeInventoryMenu",
+    "bridge.item.MixinBridgeItem",
+    "bridge.item.MixinBridgeItemStack",
+    "bridge.render.MixinBridgeBufferBuilder",
+    "bridge.render.MixinBridgeTextRenderer",
+    "bridge.util.MixinBridgeBlockHitResult",
+    "bridge.world.MixinBridgeWorld",
+    "bridge.MixinBridgeClientPlayerInteractionManager",
+    "bridge.MixinBridgeMinecraft",
+    "core.MixinChestScreen",
+    "core.MixinDeathScreen",
+    "core.MixinGameGui",
+    "core.MixinGameRenderer",
+    "core.MixinInventoryScreen",
+    "core.MixinMinecraft"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

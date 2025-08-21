@@ -3,12 +3,14 @@
   "id": "pegamod",
   "version": "0.1.0",
   "name": "PegaMod",
-
+  "description": "Useful utilities for CTM map players.",
+  "environment": "client",
+  "entrypoints": {
+  },
   "depends": {
     "minecraft": "1.2.5"
   },
   "mixins": [
-    "mixins/mixins.pegamod.bridge.json",
-    "mixins/mixins.pegamod.core.json"
+    "mixins/mixins.pegamod.json"
   ]
 }
