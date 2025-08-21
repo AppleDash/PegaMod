@@ -7,6 +7,7 @@
     "block.MixinBridgeBlock",
     "entity.player.MixinBridgeInputPlayerEntity",
     "entity.player.MixinBridgePlayerInventory",
+    "entity.MixinBridgeEntity",
     "inventory.menu.MixinBridgeInventoryMenu",
     "item.MixinBridgeItem",
     "item.MixinBridgeItemStack",

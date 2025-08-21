@@ -1,10 +1,11 @@
-package codes.blackjack.pegamod.mods;
+package codes.blackjack.pegamod.mods.type;
 
 import codes.blackjack.pegamod.bridge.IMinecraft;
 import codes.blackjack.pegamod.bridge.entity.player.ILocalPlayer;
 import codes.blackjack.pegamod.bridge.render.ITessellator;
 import codes.blackjack.pegamod.bridge.world.IWorld;
 import codes.blackjack.pegamod.impl.BridgeImpl;
+import codes.blackjack.pegamod.mods.Mod;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 

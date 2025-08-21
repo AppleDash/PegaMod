@@ -14,36 +14,6 @@ public abstract class MixinBridgeInputPlayerEntity extends PlayerEntity implemen
     }
 
     @Override
-    public double bridge$getX() {
-        return this.x;
-    }
-
-    @Override
-    public double bridge$getY() {
-        return this.y;
-    }
-
-    @Override
-    public double bridge$getZ() {
-        return this.z;
-    }
-
-    @Override
-    public double bridge$getLastTickX() {
-        return this.prevTickX;
-    }
-
-    @Override
-    public double bridge$getLastTickY() {
-        return this.prevTickY;
-    }
-
-    @Override
-    public double bridge$getLastTickZ() {
-        return this.prevTickZ;
-    }
-
-    @Override
     public IPlayerInventory bridge$getInventory() {
         return (IPlayerInventory) this.inventory;
     }

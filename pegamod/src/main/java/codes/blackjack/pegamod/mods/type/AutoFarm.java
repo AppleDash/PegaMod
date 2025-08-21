@@ -1,4 +1,4 @@
-package codes.blackjack.pegamod.mods;
+package codes.blackjack.pegamod.mods.type;
 
 import codes.blackjack.pegamod.bridge.IMinecraft;
 import codes.blackjack.pegamod.bridge.block.IBlock;
@@ -9,6 +9,7 @@ import codes.blackjack.pegamod.bridge.item.IItemStack;
 import codes.blackjack.pegamod.bridge.util.IHitResult;
 import codes.blackjack.pegamod.bridge.world.IWorld;
 import codes.blackjack.pegamod.impl.BridgeImpl;
+import codes.blackjack.pegamod.mods.Mod;
 import org.lwjgl.input.Keyboard;
 
 public class AutoFarm extends Mod {

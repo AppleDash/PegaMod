@@ -1,10 +1,11 @@
 package codes.blackjack.pegamod;
 
 import codes.blackjack.pegamod.bridge.IMinecraft;
+import codes.blackjack.pegamod.bridge.entity.player.ILocalPlayer;
 import codes.blackjack.pegamod.bridge.render.IFontRenderer;
-import codes.blackjack.pegamod.mods.AutoFarm;
+import codes.blackjack.pegamod.mods.type.AutoFarm;
 import codes.blackjack.pegamod.mods.Mod;
-import codes.blackjack.pegamod.mods.SpawnSpots;
+import codes.blackjack.pegamod.mods.type.SpawnSpots;
 
 public final class PegaMod {
     private static final String CLIENT_NAME = "Pega Client";
@@ -54,6 +55,13 @@ public final class PegaMod {
                 fr.bridge$drawString(mod.getName(), 2, y, mod.getColor());
                 y += 11;
             }
+        }
+
+        ILocalPlayer player = mc.bridge$getLocalPlayer();
+
+        if (player.bridge$getFireTicks() > 0) {
+            fr.bridge$drawString(String.format("Fire: %d", player.bridge$getFireTicks()), 2, y, 0xFF8C00);
+            y += 11;
         }
     }
 
