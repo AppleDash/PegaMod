@@ -48,4 +48,11 @@ public interface IMinecraft {
      * @param button mouse button index (e.g., 0 left, 1 right)
      */
     void bridge$clickMouse(int button);
+
+    /**
+     * Gets the debug FPS string.
+     *
+     * @return Debug FPS string - probably a valid integer.
+     */
+    String bridge$getDebugFps();
 }

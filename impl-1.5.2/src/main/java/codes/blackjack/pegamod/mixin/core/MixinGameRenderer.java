@@ -7,14 +7,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GameRenderer.class)
 public class MixinGameRenderer {
+    @Shadow private Minecraft client;
+
     @Inject(
         method = "renderWorld",
         at = @At(
@@ -25,9 +27,8 @@ public class MixinGameRenderer {
     )
     private void onRenderWorld(float tickDelta, long limitTime, CallbackInfo ci, @Local MobEntity var4) {
         if (var4 instanceof PlayerEntity && !Minecraft.getMinecraft().options.hudHidden) {
-            PegaMod.drawMobSpawningCrosses(
-                (IMinecraft) Minecraft.getMinecraft(),
-                MathHelper.floor(var4.x), MathHelper.floor(var4.y), MathHelper.floor(var4.z),
+            PegaMod.handleRenderWorld(
+                (IMinecraft) this.client,
                 tickDelta
             );
         }

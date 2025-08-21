@@ -1,6 +1,7 @@
 package codes.blackjack.pegamod.mixin.core;
 
 import codes.blackjack.pegamod.PegaMod;
+import codes.blackjack.pegamod.bridge.IMinecraft;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.hud.InGameHud;
 import org.objectweb.asm.Opcodes;
@@ -24,20 +25,7 @@ public class MixinInGameHud {
     private void onRenderOverlay(float inScreen, boolean mouseX, int mouseY, int par4, CallbackInfo ci) {
         Minecraft mc = Minecraft.getMinecraft();
         if (!mc.options.debugEnabled) {
-            String fps = mc.fpsDebugString.toLowerCase().split(" fps")[0];
-            mc.textRenderer.draw(
-                PegaMod.CLIENT_NAME + " \2473" + PegaMod.CLIENT_VERSION + " \2472(" + fps + " FPS)",
-                2, 2,
-                0x9b79ce
-            );
-
-            int y = 13;
-            for (int ii = 0; ii <= 1; ii++) {
-                if (PegaMod.modStates[ii]) {
-                    mc.textRenderer.draw(PegaMod.modNames[ii], 2, y, PegaMod.modColors[ii]);
-                    y += 11;
-                }
-            }
+            PegaMod.drawHud((IMinecraft) mc);
         }
     }
 }

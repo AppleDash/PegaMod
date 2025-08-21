@@ -30,6 +30,8 @@ public abstract class MixinBridgeMinecraft implements IMinecraft {
 
     @Shadow public TextRenderer textRenderer;
 
+    @Shadow public String fpsDebugString;
+
     @Override
     public IPlayerControllerMP bridge$getPlayerController() {
         return (IPlayerControllerMP) this.interactionManager;
@@ -58,5 +60,10 @@ public abstract class MixinBridgeMinecraft implements IMinecraft {
     @Override
     public void bridge$clickMouse(int button) {
         this.m_1075084(button);
+    }
+
+    @Override
+    public String bridge$getDebugFps() {
+        return this.fpsDebugString.split(" fps")[0];
     }
 }
