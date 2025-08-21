@@ -5,6 +5,7 @@
   "required": true,
   "client": [
     "MixinChestScreen",
+    "MixinDeathScreen",
     "MixinGameGui",
     "MixinGameRenderer",
     "MixinInventoryScreen",

@@ -10,6 +10,7 @@ import codes.blackjack.pegamod.mods.type.SpawnSpots;
 public final class PegaMod {
     private static final String CLIENT_NAME = "Pega Client";
     private static final String CLIENT_VERSION = "rel-0.3.0";
+    private static long deathTime = -1;
 
     private static final Mod[] MODS = {
         new SpawnSpots(),
@@ -57,6 +58,25 @@ public final class PegaMod {
             }
         }
 
+        // Death item loss counter
+        if (deathTime != -1) {
+            long delta = (System.currentTimeMillis() - deathTime) / 1000;
+
+            if (delta > 60 * 5) {
+                deathTime = -1;
+            } else {
+                long remaining = (60 * 5) - delta;
+                long minutes = remaining / 60;
+                long seconds = remaining % 60;
+                fr.bridge$drawString(
+                    String.format("Death: %02d:%02d", minutes, seconds),
+                    2, y,
+                    0xFF4500
+                );
+                y += 11;
+            }
+        }
+
         ILocalPlayer player = mc.bridge$getLocalPlayer();
 
         if (player.bridge$getFireTicks() > 0) {
@@ -72,5 +92,9 @@ public final class PegaMod {
                 mod.onRenderWorld(mc, partialTicks);
             }
         }
+    }
+
+    public static void setDeathTime(long deathTime) {
+        PegaMod.deathTime = deathTime;
     }
 }
