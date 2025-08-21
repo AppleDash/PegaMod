@@ -1,11 +1,13 @@
 package codes.blackjack.pegamod.mixin.bridge;
 
 import codes.blackjack.pegamod.bridge.IPlayerControllerMP;
+import codes.blackjack.pegamod.bridge.render.IFontRenderer;
 import codes.blackjack.pegamod.bridge.util.IHitResult;
 import codes.blackjack.pegamod.bridge.entity.player.ILocalPlayer;
 import codes.blackjack.pegamod.bridge.IMinecraft;
 import codes.blackjack.pegamod.bridge.world.IWorld;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.ControllablePlayerEntity;
@@ -25,6 +27,8 @@ public abstract class MixinBridgeMinecraft implements IMinecraft {
 
     @Shadow public ClientPlayerInteractionManager interactionManager;
 
+    @Shadow public TextRenderer textRenderer;
+
     @Override
     public IPlayerControllerMP bridge$getPlayerController() {
         return (IPlayerControllerMP) this.interactionManager;
@@ -43,6 +47,11 @@ public abstract class MixinBridgeMinecraft implements IMinecraft {
     @Override
     public IHitResult bridge$getHitResult() {
         return (IHitResult) this.result;
+    }
+
+    @Override
+    public IFontRenderer bridge$getFontRenderer() {
+        return (IFontRenderer) this.textRenderer;
     }
 
     @Override
