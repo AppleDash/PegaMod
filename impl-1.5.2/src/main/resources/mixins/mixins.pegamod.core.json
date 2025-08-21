@@ -9,7 +9,6 @@
     "MixinGameRenderer",
     "MixinInGameHud",
     "MixinInventoryScreen",
-    "MixinMinecraft",
-    "MixinTitleScreen"
+    "MixinMinecraft"
   ]
 }
