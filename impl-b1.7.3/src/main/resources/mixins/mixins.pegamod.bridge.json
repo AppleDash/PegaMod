@@ -1,0 +1,21 @@
+{
+  "package": "codes.blackjack.pegamod.mixin.bridge",
+  "refmap": "impl-b1.7.3-refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "client": [
+    "block.MixinBridgeBlock",
+    "entity.player.MixinBridgeInputPlayerEntity",
+    "entity.player.MixinBridgePlayerInventory",
+    "entity.MixinBridgeEntity",
+    "inventory.menu.MixinBridgeInventoryMenu",
+    "item.MixinBridgeItem",
+    "item.MixinBridgeItemStack",
+    "render.MixinBridgeBufferBuilder",
+    "render.MixinBridgeTextRenderer",
+    "util.MixinBridgeBlockHitResult",
+    "world.MixinBridgeWorld",
+    "MixinBridgeClientPlayerInteractionManager",
+    "MixinBridgeMinecraft"
+  ]
+}

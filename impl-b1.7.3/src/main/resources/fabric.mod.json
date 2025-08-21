@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "pegamod",
+  "version": "0.1.0",
+  "name": "PegaMod",
+  "description": "Useful utilities for CTM maps.",
+  "environment": "client",
+  "mixins": [
+    "mixins/mixins.pegamod.bridge.json",
+    "mixins/mixins.pegamod.core.json"
+  ],
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3"
+  },
+  "accessWidener": "pegamod.accesswidener"
+}

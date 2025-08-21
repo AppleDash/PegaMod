@@ -28,3 +28,4 @@ include 'pegamod'
 include 'impl-1.5.2'
 
 include 'impl-1.2.5'
+include 'impl-b1.7.3'
