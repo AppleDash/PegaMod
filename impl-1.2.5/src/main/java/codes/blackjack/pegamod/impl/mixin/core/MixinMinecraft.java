@@ -3,7 +3,7 @@ package codes.blackjack.pegamod.impl.mixin.core;
 import codes.blackjack.pegamod.PegaMod;
 import codes.blackjack.pegamod.bridge.IMinecraft;
 import codes.blackjack.pegamod.bridge.render.ITessellator;
-import codes.blackjack.pegamod.impl.BridgeImpl;
+import codes.blackjack.pegamod.BridgeImpl;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;

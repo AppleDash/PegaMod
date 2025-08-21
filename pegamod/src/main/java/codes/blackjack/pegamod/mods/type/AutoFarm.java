@@ -8,7 +8,7 @@ import codes.blackjack.pegamod.bridge.item.IItem;
 import codes.blackjack.pegamod.bridge.item.IItemStack;
 import codes.blackjack.pegamod.bridge.util.IHitResult;
 import codes.blackjack.pegamod.bridge.world.IWorld;
-import codes.blackjack.pegamod.impl.BridgeImpl;
+import codes.blackjack.pegamod.BridgeImpl;
 import codes.blackjack.pegamod.mods.Mod;
 import org.lwjgl.input.Keyboard;
 

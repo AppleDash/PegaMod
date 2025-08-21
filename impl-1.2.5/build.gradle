@@ -1,9 +1,8 @@
 apply plugin: 'java'
 apply plugin: 'fabric-loom'
 apply plugin: 'ploceus'
-apply plugin: "com.gradleup.shadow"
 
-group = 'codes.blackjack'
+group = 'codes.blackjack.pegamod'
 version = '1.0-SNAPSHOT'
 
 base {
@@ -34,8 +33,8 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     ploceus.dependOsl(osl_version, environment)
 
-    implementation project(':bridge')
     implementation project(':pegamod')
+    implementation project(':bridge')
 }
 
 processResources {
@@ -65,16 +64,23 @@ java {
     // withJavadocJar()
 }
 
-jar {
-    from('LICENSE') {
-        rename { "${it}_${base.archivesName.get()}" }
-    }
+def pegaModOutput = providers.provider {
+    project(':pegamod')
+            .extensions.getByType(org.gradle.api.tasks.SourceSetContainer)
+            .getByName('main').output
 }
 
-tasks.shadowJar {
-    exclude 'mappings/*'
-    dependencies {
-        include project(':bridge')
-        include project(':pegamod')
-    }
+def bridgeOutput = providers.provider {
+    project(':bridge')
+        .extensions.getByType(org.gradle.api.tasks.SourceSetContainer)
+        .getByName('main').output
+}
+
+tasks.named('jar', Jar) {
+    from(pegaModOutput)
+    from(bridgeOutput)
+    dependsOn(':pegamod:classes')
+    dependsOn(':bridge:classes')
+
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }

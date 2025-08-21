@@ -3,7 +3,7 @@ package codes.blackjack.pegamod.mixin.core;
 import codes.blackjack.pegamod.PegaMod;
 import codes.blackjack.pegamod.bridge.IMinecraft;
 import codes.blackjack.pegamod.bridge.render.ITessellator;
-import codes.blackjack.pegamod.impl.BridgeImpl;
+import codes.blackjack.pegamod.BridgeImpl;
 import codes.blackjack.pegamod.ItemsImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.Tessellator;

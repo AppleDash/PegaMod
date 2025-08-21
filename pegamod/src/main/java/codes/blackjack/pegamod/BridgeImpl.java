@@ -1,4 +1,4 @@
-package codes.blackjack.pegamod.impl;
+package codes.blackjack.pegamod;
 
 import codes.blackjack.pegamod.bridge.IItems;
 import codes.blackjack.pegamod.bridge.render.ITessellator;

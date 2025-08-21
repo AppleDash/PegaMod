@@ -1,6 +1,5 @@
 apply plugin: 'java'
 apply plugin: 'fabric-loom'
-apply plugin: "com.gradleup.shadow"
 
 group = 'codes.blackjack'
 version = '1.0-SNAPSHOT'
@@ -29,12 +28,4 @@ dependencies {
 
     implementation project(':bridge')
     implementation project(':pegamod')
-}
-
-tasks.shadowJar {
-    exclude 'mappings/*'
-    dependencies {
-        include project(':bridge')
-        include project(':pegamod')
-    }
 }

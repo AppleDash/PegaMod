@@ -1,7 +1,6 @@
 apply plugin: 'java'
 apply plugin: 'fabric-loom'
 apply plugin: 'ploceus'
-apply plugin: "com.gradleup.shadow"
 
 group = 'codes.blackjack.pegamod'
 version = '1.0-SNAPSHOT'
@@ -29,18 +28,9 @@ dependencies {
     signatures project.ploceus.sparrow(sparrow_build) // remove this line if not using generics patches
     nests project.ploceus.nests(nests_build) // remove this line if not using inner class patches
 
-
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     project.ploceus.dependOsl(osl_version, environment)
 
     implementation project(':bridge')
     implementation project(':pegamod')
-}
-
-tasks.shadowJar {
-    exclude 'mappings/*'
-    dependencies {
-        include project(':bridge')
-        include project(':pegamod')
-    }
 }
