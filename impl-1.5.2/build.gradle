@@ -35,10 +35,6 @@ dependencies {
     implementation project(':pegamod')
 }
 
-loom {
-    accessWidenerPath = file("src/main/resources/pegamod.accesswidener")
-}
-
 tasks.shadowJar {
     exclude 'mappings/*'
     dependencies {

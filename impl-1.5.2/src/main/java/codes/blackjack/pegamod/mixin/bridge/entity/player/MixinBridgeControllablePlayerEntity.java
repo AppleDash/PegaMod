@@ -26,9 +26,4 @@ public abstract class MixinBridgeControllablePlayerEntity extends ClientPlayerEn
             ? this.openScreenHandler.syncId
             : 0;
     }
-
-    @Override
-    public int bridge$getFireTicks() {
-        return this.fireTicks;
-    }
 }

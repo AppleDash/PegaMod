@@ -10,7 +10,5 @@
   "mixins": [
     "mixins/mixins.pegamod.bridge.json",
     "mixins/mixins.pegamod.core.json"
-  ],
-
-  "accessWidener": "pegamod.accesswidener"
+  ]
 }
