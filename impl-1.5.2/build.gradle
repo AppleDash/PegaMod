@@ -1,10 +1,6 @@
-plugins {
-    id 'java'
-    id "fabric-loom" version "1.11-SNAPSHOT"
-    id "com.gradleup.shadow" version "9.0.2"
-    // https://repo.legacyfabric.net/service/rest/repository/browse/legacyfabric/legacy-looming/legacy-looming.gradle.plugin/
-    // id "legacy-looming" version "1.6.3" // Must be the same version as fabric-loom
-}
+apply plugin: 'java'
+apply plugin: 'fabric-loom'
+apply plugin: "com.gradleup.shadow"
 
 group = 'codes.blackjack'
 version = '1.0-SNAPSHOT'

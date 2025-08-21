@@ -1,16 +1,10 @@
-plugins {
-    id 'java'
-    id 'fabric-loom' version '1.11-SNAPSHOT'
-    id 'ploceus' version '1.11-SNAPSHOT'
-}
+apply plugin: 'java'
+apply plugin: 'fabric-loom'
+apply plugin: 'ploceus'
+apply plugin: "com.gradleup.shadow"
 
 group = 'codes.blackjack.pegamod'
 version = '1.0-SNAPSHOT'
-
-
-repositories {
-    mavenCentral()
-}
 
 project.loom {
     clientOnlyMinecraftJar()
