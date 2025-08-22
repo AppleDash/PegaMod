@@ -1,4 +1,5 @@
 apply plugin: 'java'
+apply plugin: 'io.freefair.lombok'
 
 group = 'codes.blackjack.pegamod'
 version = '1.0-SNAPSHOT'

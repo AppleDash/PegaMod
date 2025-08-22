@@ -27,7 +27,7 @@ public final class ItemIdDamageComparator implements ItemComparator {
     }
 
     @Override
-    public int compare(final IItemStack first, final IItemStack second) {
+    public int compare(IItemStack first, IItemStack second) {
         for (Comparator<IItemStack> comparator : COMPARATORS) {
             int comparison = comparator.compare(first, second);
             if (comparison == 0) {

@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id "fabric-loom" version "1.11-SNAPSHOT" apply false
     id 'ploceus' version '1.11-SNAPSHOT' apply false
+    id "io.freefair.lombok" version "8.14.2" apply false
 }
 
 group = 'codes.blackjack'

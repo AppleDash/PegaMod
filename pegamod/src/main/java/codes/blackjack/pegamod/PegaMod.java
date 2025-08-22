@@ -6,7 +6,9 @@ import codes.blackjack.pegamod.bridge.render.IFontRenderer;
 import codes.blackjack.pegamod.mods.type.AutoFarm;
 import codes.blackjack.pegamod.mods.Mod;
 import codes.blackjack.pegamod.mods.type.SpawnSpots;
+import lombok.experimental.UtilityClass;
 
+@UtilityClass
 public final class PegaMod {
     private static final String CLIENT_NAME = "Pega Client";
     private static final String CLIENT_VERSION = "rel-0.3.0";

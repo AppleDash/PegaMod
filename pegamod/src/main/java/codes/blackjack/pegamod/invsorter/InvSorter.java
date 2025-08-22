@@ -27,11 +27,11 @@ public final class InvSorter {
     private final int maxSlot;
     private final ItemComparator comparator;
 
-    public InvSorter(final int minSlot, final int maxSlot) {
+    private InvSorter(int minSlot, int maxSlot) {
         this(minSlot, maxSlot, ItemComparator.DEFAULT);
     }
 
-    public InvSorter(final int minSlot, final int maxSlot, final ItemComparator comparator) {
+    private InvSorter(int minSlot, int maxSlot, ItemComparator comparator) {
         this.comparator = comparator;
         this.minSlot = minSlot;
         this.maxSlot = maxSlot;
@@ -51,7 +51,7 @@ public final class InvSorter {
      * @param invScreenHandler ScreenHandler to check
      * @return True if there are empty slots separating items
      */
-    private boolean hasEmptySlotsBetweenItems(final IScreenHandler invScreenHandler) {
+    private boolean hasEmptySlotsBetweenItems(IScreenHandler invScreenHandler) {
         boolean encounteredEmptySlot = false;
 
         for (int i = this.minSlot; i < this.maxSlot; i++) {
@@ -67,8 +67,8 @@ public final class InvSorter {
         return false;
     }
 
-    private void combineStacks(IMinecraft mc, final IScreenHandler invContainer) {
-        final Map<IItem, Integer> slotsWithItems = new HashMap<>();
+    private void combineStacks(IMinecraft mc, IScreenHandler invContainer) {
+        Map<IItem, Integer> slotsWithItems = new HashMap<>();
 
         for (int i = this.minSlot; i < this.maxSlot; i++) {
             IItemStack stack = invContainer.bridge$getStackInSlot(i);
@@ -91,7 +91,7 @@ public final class InvSorter {
      *
      * @param invScreenHandler Container
      */
-    private void condenseStacks(IMinecraft mc, final IScreenHandler invScreenHandler) {
+    private void condenseStacks(IMinecraft mc, IScreenHandler invScreenHandler) {
         int whilst = 0;
         while (whilst < 100 && this.hasEmptySlotsBetweenItems(invScreenHandler)) {
             int firstEmptySlot = -1;
@@ -113,7 +113,7 @@ public final class InvSorter {
         }
     }
 
-    private int getFirstEmptySlot(final IScreenHandler invContainer) {
+    private int getFirstEmptySlot(IScreenHandler invContainer) {
         for (int i = this.minSlot; i < this.maxSlot; i++) {
             if (invContainer.bridge$getStackInSlot(i) == null) {
                 return i;
@@ -123,7 +123,7 @@ public final class InvSorter {
         return -1;
     }
 
-    private boolean isStackGreater(final IItemStack first, final IItemStack second) {
+    private boolean isStackGreater(IItemStack first, IItemStack second) {
         if ((first == null) || (second == null)) {
             throw new IllegalArgumentException("Stacks cannot be null");
         }
@@ -131,15 +131,15 @@ public final class InvSorter {
         return this.comparator.compare(first, second) > 0;
     }
 
-    private void sortStacks(IMinecraft mc, final IScreenHandler invScreenHandler) {
+    private void sortStacks(IMinecraft mc, IScreenHandler invScreenHandler) {
         boolean swapped;
 
         do {
             swapped = false;
 
             for (int i = this.minSlot + 1; i < (this.maxSlot - 1); i++) {
-                final IItemStack left = invScreenHandler.bridge$getStackInSlot(i - 1);
-                final IItemStack right = invScreenHandler.bridge$getStackInSlot(i);
+                IItemStack left = invScreenHandler.bridge$getStackInSlot(i - 1);
+                IItemStack right = invScreenHandler.bridge$getStackInSlot(i);
 
                 if (left == null || right == null) {
                     break;
@@ -153,51 +153,30 @@ public final class InvSorter {
         } while (swapped);
     }
 
-    private void doSortInventory(IMinecraft mc, final IScreenHandler invScreenHandler) {
+    private void doSortInventory(IMinecraft mc, IScreenHandler invScreenHandler) {
         this.combineStacks(mc, invScreenHandler); /* First pass - combine stacks of like items */
         this.condenseStacks(mc, invScreenHandler); /* Second pass - bunch items together */
         this.sortStacks(mc, invScreenHandler); /* Third pass - put items in the right order */
     }
 
-    public void sortInventory(IMinecraft mc, final IScreenHandler invScreenHandler) {
+    public void sortInventory(IMinecraft mc, IScreenHandler invScreenHandler) {
         /* 2 full passes just to make sure it works properly. */
         this.doSortInventory(mc, invScreenHandler);
         this.doSortInventory(mc, invScreenHandler);
     }
 
-    public void randomiseInventory(IMinecraft mc, final IScreenHandler invScreenHandler) {
+    public void randomiseInventory(IMinecraft mc, IScreenHandler invScreenHandler) {
         this.combineStacks(mc, invScreenHandler);
         this.condenseStacks(mc, invScreenHandler);
 
-        /*
-        int last = this.getLastNonEmptySlot(invScreenHandler);
-
-        if (last == -1) {
-            return;
-        }
-
-        if ((last % 2) != 0) {
-            last++;
-        }
-
-        // Energetic.log(last);
-
-        for (int i = 0; i < last; i++) {
-            InventoryHelper.swapSlots(RANDOM.nextInt(last), RANDOM.nextInt(last));
-        }
-
-        if (!PlayerWrapper.getInventory().getCursorStack().isEmpty()) {
-            InventoryHelper.leftClickSlot(last + 1);
-        }*/
-
-        final int slotCount = this.maxSlot - this.minSlot;
+        int slotCount = this.maxSlot - this.minSlot;
 
         for (int i = this.minSlot; i < this.maxSlot; i++) {
             InventoryHelper.swapSlots(mc, this.minSlot + RANDOM.nextInt(slotCount), this.minSlot + RANDOM.nextInt(slotCount));
         }
 
         if (mc.bridge$getLocalPlayer().bridge$getInventory().bridge$getCursorStack() != null) {
-            final int emptySlot = this.getFirstEmptySlot(invScreenHandler);
+            int emptySlot = this.getFirstEmptySlot(invScreenHandler);
 
             if (emptySlot != -1) {
                 InventoryHelper.leftClickSlot(mc, emptySlot);

@@ -24,7 +24,7 @@ public class AutoFarm extends Mod {
         this.handleAutoFarm(mc);
     }
 
-    public void handleAutoFarm(IMinecraft mc) {
+    private void handleAutoFarm(IMinecraft mc) {
         if (this.autoFarmDelay > 0) {
             this.autoFarmDelay--;
             return;

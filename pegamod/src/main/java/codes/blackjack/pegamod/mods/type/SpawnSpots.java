@@ -6,6 +6,7 @@ import codes.blackjack.pegamod.bridge.render.ITessellator;
 import codes.blackjack.pegamod.bridge.world.IWorld;
 import codes.blackjack.pegamod.BridgeImpl;
 import codes.blackjack.pegamod.mods.Mod;
+import codes.blackjack.pegamod.util.Mth;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
@@ -20,9 +21,9 @@ public class SpawnSpots extends Mod {
 
         drawMobSpawningCrosses(
             mc,
-            (int) player.bridge$getX(),
-            (int) player.bridge$getY(),
-            (int) player.bridge$getZ(),
+            Mth.floor(player.bridge$getX()),
+            Mth.floor(player.bridge$getY()),
+            Mth.floor(player.bridge$getZ()),
             partialTicks
         );
     }
