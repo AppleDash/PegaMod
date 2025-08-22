@@ -7,3 +7,56 @@ plugins {
 
 group = 'codes.blackjack'
 version = '1.0-SNAPSHOT'
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        it.options.encoding = 'UTF-8'
+        it.options.release = 8
+    }
+
+    java {
+        // Still required by IDEs such as Eclipse and Visual Studio Code
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+
+        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task if it is present.
+        // If you remove this line, sources will not be generated.
+        withSourcesJar()
+    }
+
+    processResources {
+        inputs.property 'version', version
+
+        filesMatching('fabric.mod.json') {
+            expand 'version': version
+        }
+    }
+
+    // Include Bridge and main PegaMod classes in all subproject JARs.
+    // afterEvaluate is important here!
+    if (it.name != "bridge" && it.name != "pegamod") {
+        afterEvaluate {
+            def pegaModOutput = providers.provider {
+                project(':pegamod')
+                        .extensions.getByType(org.gradle.api.tasks.SourceSetContainer)
+                        .getByName('main').output
+            }
+
+            def bridgeOutput = providers.provider {
+                project(':bridge')
+                        .extensions.getByType(org.gradle.api.tasks.SourceSetContainer)
+                        .getByName('main').output
+            }
+
+
+            tasks.named('jar', Jar) {
+                from(pegaModOutput)
+                from(bridgeOutput)
+                dependsOn(':pegamod:classes')
+                dependsOn(':bridge:classes')
+
+                duplicatesStrategy = DuplicatesStrategy.INCLUDE
+            }
+        }
+    }
+}
